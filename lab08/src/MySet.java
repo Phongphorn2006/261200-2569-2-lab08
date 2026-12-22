@@ -33,27 +33,6 @@ public class MySet<E> implements Set<E> {
     }
 
     @Override
-    public boolean remove(Object o) {
-        return hashMap.remove(o) == obj;
-    }
-
-    @Override
-    public boolean containsAll(Collection<?> c) {
-        return hashMap.keySet().containsAll(c);
-    }
-
-    //lab08
-    @Override
-    public Object[] toArray() {
-        return hashMap.keySet().toArray();
-    }
-
-    @Override
-    public <T> T[] toArray(T[] a) {
-        return hashMap.keySet().toArray(a);
-    }
-
-    @Override
     public boolean addAll(Collection<? extends E> c) {
         boolean isAdd = false;
         for (E eachOfC : c) {
@@ -65,8 +44,13 @@ public class MySet<E> implements Set<E> {
     }
 
     @Override
-    public boolean equals(Object o){
-        return this == o;
+    public boolean remove(Object o) {
+        return hashMap.remove(o) == obj;
+    }
+
+    @Override
+    public boolean containsAll(Collection<?> c) {
+        return hashMap.keySet().containsAll(c);
     }
 
     /**
@@ -91,4 +75,34 @@ public class MySet<E> implements Set<E> {
     public String toString() {
         return hashMap.keySet().toString();
     }
+
+    //lab08
+    @Override
+    public Object[] toArray() {
+        return hashMap.keySet().toArray();
+    }
+
+    @Override
+    public <T> T[] toArray(T[] a) {
+        return hashMap.keySet().toArray(a);
+    }
+
+    @Override
+    public boolean equals(Object o){
+        if (this == o)return true;
+        if (!(o instanceof Set<?> s)) return true;
+        return this.size() == s.size() && this.containsAll(s);
+    }
+
+    @Override
+    public int hashCode(){
+        int hash = 0;
+        for (E e : this){
+            if (e != null){
+                hash += e.hashCode();
+            }
+        }
+        return hash;
+    }
+
 }
