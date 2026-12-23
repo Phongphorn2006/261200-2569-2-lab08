@@ -11,6 +11,7 @@ void main() {
 
     s3.add("hello");
     s3.add("world");
+    s3.add("EZ");
 
     IO.println(s1);
     IO.println(s2);
@@ -21,9 +22,32 @@ void main() {
     IO.println(s1.equals(s3));
     IO.println(s1.hashCode() == s2.hashCode());
     IO.println(s1.hashCode() == s3.hashCode());
+    IO.println(Arrays.toString(s1.toArray()));
 
     Comparator<String> shortlex = new ShortlexComparator();
+
     List<String> words = new ArrayList<>(List.of("OOP", "course", "so", "EZ"));
-    Collections.sort(words, shortlex);
+    words.sort(shortlex);
     IO.println(words);
+
+    Comparator<Set<String>> setCmp = new SetComparator<>(shortlex);
+
+    Set<String> A = new MySet<>();
+    A.add("banana");
+    A.add("cat");
+
+    Set<String> B = new MySet<>();
+    B.add("a");
+
+    Set<String> C = new MySet<>();
+    C.add("apple");
+    C.add("dog");
+
+    List<Set<String>> listOfSets = new ArrayList<>();
+    listOfSets.add(A);
+    listOfSets.add(B);
+    listOfSets.add(C);
+
+    listOfSets.sort(setCmp);
+    IO.println(listOfSets);
 }
