@@ -72,6 +72,11 @@ public class MySet<E> implements Set<E> {
     }
 
     @Override
+    public <T> T[] toArray(T[] a) {
+        return hashMap.keySet().toArray(a);
+    }
+
+    @Override
     public String toString() {
         return hashMap.keySet().toString();
     }
@@ -80,11 +85,6 @@ public class MySet<E> implements Set<E> {
     @Override
     public Object[] toArray() {
         return hashMap.keySet().toArray();
-    }
-
-    @Override
-    public <T> T[] toArray(T[] a) {
-        return hashMap.keySet().toArray(a);
     }
 
     @Override
