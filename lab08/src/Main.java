@@ -48,6 +48,8 @@ void main() {
     listOfSets.add(B);
     listOfSets.add(C);
 
+
+    IO.println(setCmp.compare(A,B));
     listOfSets.sort(setCmp);
     IO.println(listOfSets);
 }
