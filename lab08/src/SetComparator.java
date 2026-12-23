@@ -8,6 +8,19 @@ public class SetComparator<E> implements Comparator<Set<E>> {
         this.cmp = cmp;
     }
 
+    /**
+     * The method returns:
+     *      A negative value if the first object is less than the second object.
+     *      if both objects are considered equal for comparison.
+     *      A positive value if the first object is greater than the second object.
+     *
+     *      credit: Geeks-forGeeks How compare() method works in Java
+     *
+     * in this case, we have a total order
+     * examples:
+     * integers (with ≤, ≥)
+     * strings (with dictionary position, i.e., lexicographic order)
+     */
     @Override
     public int compare(Set<E> s1, Set<E> s2) {
         if (s1.size() != s2.size()) return Integer.compare(s1.size(),s2.size());
