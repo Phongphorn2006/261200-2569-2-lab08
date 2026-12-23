@@ -11,7 +11,7 @@ void main() {
 
     s3.add("hello");
     s3.add("world");
-    s3.add("EZ");
+//  s3.add("EZ");
 
     IO.println(s1);
     IO.println(s2);
@@ -47,7 +47,6 @@ void main() {
     listOfSets.add(A);
     listOfSets.add(B);
     listOfSets.add(C);
-
 
     IO.println(setCmp.compare(A,B));
     listOfSets.sort(setCmp);

@@ -90,7 +90,7 @@ public class MySet<E> implements Set<E> {
     @Override
     public boolean equals(Object o){
         if (this == o)return true;
-        if (!(o instanceof Set<?> s)) return true;
+        if (!(o instanceof Set<?> s)) return false;
         return this.size() == s.size() && this.containsAll(s);
     }
 
